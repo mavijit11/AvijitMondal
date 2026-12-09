@@ -213,12 +213,12 @@ const all=[].concat(...Object.values(S));all.forEach(s=>{const e=document.create
 Object.keys(S).forEach(k=>{const c=document.createElement("button");c.className="chip";c.textContent=k;c.onclick=()=>{const on=!c.classList.contains("on");[...ch.children].forEach(x=>x.classList.remove("on"));if(on)c.classList.add("on");[...cl.children].forEach(e=>e.classList.toggle("hit",on&&S[k].includes(e.textContent)))};ch.append(c)});
 // reviews: approved reviews go in this list
 const R=[];
-const cats=["Classmates","Colleagues","Friends & Others"],tabs=document.getElementById("tabs"),rv=document.getElementById("rv");let cur=0;
+const cats=["Classmates","Colleagues","Friends & Family"],tabs=document.getElementById("tabs"),rv=document.getElementById("rv");let cur=0;
 function show(){rv.innerHTML="";const l=R.filter(r=>r.c==cur);if(!l.length){const e=document.createElement("div");e.className="empty";e.textContent="No approved notes here yet. Be the first to write one below.";rv.append(e)}
 l.forEach(r=>{const d=document.createElement("div");d.className="rc glass";d.innerHTML="<q></q><cite></cite><span class=wd></span>";d.querySelector("q").textContent=r.t;d.querySelector("cite").textContent=r.n;d.querySelector(".wd").textContent=(r.w||[]).join(" · ");rv.append(d)});
 [...tabs.children].forEach((t,i)=>{t.classList.toggle("on",i==cur);t.setAttribute("aria-selected",i==cur)})}
 cats.forEach((n,i)=>{const t=document.createElement("button");t.className="chip";t.role="tab";t.textContent=n;t.onclick=()=>{cur=i;show()};tabs.append(t)});show();
-const W=["Reliable","Creative","Driven","Generous","Sharp","Funny","Calm","Visionary","Team player"],ws=document.getElementById("words");let picked=[];
+const W=["Reliable","Creative","Organised","Driven","Down to earth","Sharp","Funny","Humorous","Calm","Mysterious","Nitpicky","Visionary","Team player","Observant"],ws=document.getElementById("words");let picked=[];
 W.forEach(w=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=w;c.onclick=()=>{if(picked.includes(w)){picked=picked.filter(x=>x!=w);c.classList.remove("on")}else if(picked.length<3){picked.push(w);c.classList.add("on")}};ws.append(c)});
 document.getElementById("f").onsubmit=e=>{e.preventDefault();const f=e.target,b="From: "+f.n.value+"\nI am Avijit’s: "+f.c.value+"\nWords: "+picked.join(", ")+"\n\n"+f.t.value;
 location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Review for your site")+"&body="+encodeURIComponent(b);document.getElementById("msg").textContent="Your email draft is ready. Press send there and I will review it."};
